@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Article API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create article",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/article/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar membuat REST API dengan Flask\",\n  \"content\": \"Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. \",\n  \"category\": \"Teknologi\",\n  \"status\": \"publish\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. List articles",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/article/10/0",
+        "header": []
+      }
+    },
+    {
+      "name": "3. Get article by id",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/article/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "4. Update article",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/article/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar membuat REST API dengan Flask\",\n  \"content\": \"Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. Contoh isi artikel. \",\n  \"category\": \"Teknologi\",\n  \"status\": \"publish\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Delete article",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/article/{{id}}",
+        "header": []
+      }
+    }
+  ]
+}

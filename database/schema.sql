@@ -1,0 +1,13 @@
+-- Pembuatan manual (soal no. 1)
+CREATE DATABASE IF NOT EXISTS article CHARACTER SET utf8mb4;
+USE article;
+
+CREATE TABLE IF NOT EXISTS posts (
+    Id           INT AUTO_INCREMENT PRIMARY KEY,
+    Title        VARCHAR(200) NOT NULL,
+    Content      TEXT NOT NULL,
+    Category     VARCHAR(100) NOT NULL,
+    Created_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Updated_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    Status       VARCHAR(100) NOT NULL COMMENT 'publish | draft | thrash'
+);
